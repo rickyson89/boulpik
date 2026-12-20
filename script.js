@@ -1,7 +1,16 @@
 // Testimonial screenshots for the Results carousel.
 // Add each image to assets/testimonials/ and list it here, for example:
 //   { src: "assets/testimonials/result-01.jpg", alt: "Student options trade on Apple" },
-const TESTIMONIALS = [];
+const TESTIMONIALS = [
+  { src: "assets/testimonials/result-01.jpg", alt: "Member's Shiba Inu position worth $3.8 million, up 373.54%" },
+  { src: "assets/testimonials/result-02.jpg", alt: "Member's Shiba Inu position worth $1 million, up 103.56%" },
+  { src: "assets/testimonials/result-03.jpg", alt: "Message from a member saying they crossed the millionaire milestone" },
+  { src: "assets/testimonials/result-04.jpg", alt: "Member's portfolio worth $1,038,513 after starting October under $100,000" },
+  { src: "assets/testimonials/result-05.jpg", alt: "Member says $190 grew to a $257,278 portfolio" },
+  { src: "assets/testimonials/result-06.jpg", alt: "Two members' Shiba Inu wallets worth about $147,000 and $27,000" },
+  { src: "assets/testimonials/result-07.jpg", alt: "Member's Shiba Inu balance worth $510,426, thanking the community" },
+  { src: "assets/testimonials/result-08.jpg", alt: "Bitcoin perpetual futures long showing $830 profit" },
+];
 
 // Placeholder slides shown until real screenshots are added above.
 const PLACEHOLDER_COUNT = 6;
