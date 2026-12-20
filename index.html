@@ -101,7 +101,16 @@
             <li><strong>Risk dashboard</strong><span>See your positions and exposure across brokers.</span></li>
             <li><strong>Scanner &amp; key levels</strong><span>Spot support, resistance and movers fast.</span></li>
           </ul>
-          <a href="https://syfera.app/ob/boulpik-trading" class="btn btn-orange">Get early access →</a>
+          <form class="waitlist" id="waitlist" novalidate data-lang="en" data-ok="You&#39;re on the list! We&#39;ll let you know when TradeIQ Pro launches." data-invalid="Please enter a valid email address." data-error="Something went wrong. Please try again.">
+            <label for="wl-email" class="wl-label">Join the TradeIQ Pro waitlist</label>
+            <div class="wl-row">
+              <input id="wl-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+              <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button type="submit" class="btn btn-orange">Join the waitlist →</button>
+            </div>
+            <p class="wl-msg" role="status" aria-live="polite"></p>
+            <p class="wl-note">We&#39;ll only email you about the TradeIQ Pro launch. Unsubscribe anytime.</p>
+          </form>
           <p class="fine">TradeIQ Pro is an education and analytics tool. It does not place trades or manage money.</p>
         </div>
         <div class="phone" aria-hidden="true">

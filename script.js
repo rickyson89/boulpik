@@ -75,6 +75,33 @@ const PLACEHOLDER_COUNT = 6;
     );
   }
 
+  // TradeIQ Pro waitlist form
+  const wl = document.getElementById("waitlist");
+  if (wl) {
+    const msg = wl.querySelector(".wl-msg");
+    const input = wl.querySelector('input[type="email"]');
+    const btn = wl.querySelector('button[type="submit"]');
+    const say = (text, cls) => { msg.textContent = text; msg.className = "wl-msg " + cls; };
+    input.addEventListener("input", () => say("", ""));
+    wl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say(wl.dataset.invalid, "err"); input.focus(); return; }
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/waitlist", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, lang: wl.dataset.lang, source: "tradeiq", company: wl.company.value }),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (res.ok && out.ok) { say(wl.dataset.ok, "ok"); input.value = ""; }
+        else say(out.error === "invalid_email" ? wl.dataset.invalid : wl.dataset.error, "err");
+      } catch { say(wl.dataset.error, "err"); }
+      btn.disabled = false;
+    });
+  }
+
   // Carousel
   const track = document.getElementById("carTrack");
   const dotsBox = document.getElementById("carDots");

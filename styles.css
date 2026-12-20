@@ -88,6 +88,22 @@ a { color: var(--blue); }
 .features li { padding-left: 16px; border-left: 3px solid var(--orange); }
 .features strong { display: block; font-size: 16px; }
 .features span { color: #B8CBE2; font-size: 14px; }
+.waitlist { max-width: 560px; }
+.wl-label { display: block; font-weight: 600; font-size: 16px; margin-bottom: 10px; }
+.wl-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.wl-row input[type="email"] {
+  flex: 1 1 240px; min-width: 0; height: 52px; padding: 0 16px; border-radius: 12px;
+  border: 1px solid #2A5285; background: #10345E; color: #fff; font: inherit; font-size: 16px;
+}
+.wl-row input[type="email"]::placeholder { color: #93A8C4; }
+.wl-row input[type="email"]:focus { outline: 3px solid var(--orange); outline-offset: 2px; border-color: transparent; }
+.wl-row .btn { border: 0; cursor: pointer; font-family: inherit; }
+.wl-row .btn[disabled] { opacity: .7; cursor: wait; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.wl-msg { min-height: 22px; margin-top: 10px; font-size: 15px; }
+.wl-msg.ok { color: #7FE0A8; }
+.wl-msg.err { color: #FFB4A8; }
+.wl-note { color: #93A8C4; font-size: 13px; }
 .fine { color: #93A8C4; font-size: 13px; margin-top: 16px; }
 
 .phone {
