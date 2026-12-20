@@ -83,6 +83,11 @@ const PLACEHOLDER_COUNT = 6;
     const btn = wl.querySelector('button[type="submit"]');
     const say = (text, cls) => { msg.textContent = text; msg.className = "wl-msg " + cls; };
     input.addEventListener("input", () => say("", ""));
+    const flag = new URLSearchParams(location.search).get("waitlist");
+    if (flag) {
+      say(flag === "ok" ? wl.dataset.ok : wl.dataset.error, flag === "ok" ? "ok" : "err");
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
     wl.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = input.value.trim();

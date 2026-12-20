@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body data-root="">
   <a class="skip" href="#main">Skip to content</a>
@@ -101,10 +101,11 @@
             <li><strong>Risk dashboard</strong><span>See your positions and exposure across brokers.</span></li>
             <li><strong>Scanner &amp; key levels</strong><span>Spot support, resistance and movers fast.</span></li>
           </ul>
-          <form class="waitlist" id="waitlist" novalidate data-lang="en" data-ok="You&#39;re on the list! We&#39;ll let you know when TradeIQ Pro launches." data-invalid="Please enter a valid email address." data-error="Something went wrong. Please try again.">
+          <form class="waitlist" id="waitlist" method="post" action="/api/waitlist" novalidate data-lang="en" data-ok="You&#39;re on the list! We&#39;ll let you know when TradeIQ Pro launches." data-invalid="Please enter a valid email address." data-error="Something went wrong. Please try again.">
             <label for="wl-email" class="wl-label">Join the TradeIQ Pro waitlist</label>
             <div class="wl-row">
               <input id="wl-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+              <input type="hidden" name="lang" value="en">
               <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
               <button type="submit" class="btn btn-orange">Join the waitlist →</button>
             </div>
@@ -194,6 +195,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
