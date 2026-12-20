@@ -53,6 +53,7 @@ a { color: var(--blue); }
 .nav { display: flex; align-items: center; gap: 26px; }
 .nav a:not(.btn) { color: #fff; text-decoration: none; font-size: 15px; opacity: .92; }
 .nav a:not(.btn):hover { opacity: 1; text-decoration: underline; }
+.lang-switch { border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 4px 12px; font-size: 14px !important; }
 .menu-toggle { display: none; background: none; border: 0; padding: 10px; cursor: pointer; width: 44px; height: 44px; }
 .menu-toggle span { display: block; height: 2px; background: #fff; margin: 5px 0; }
 

@@ -48,6 +48,12 @@ const TESTIMONIALS = [
 const PLACEHOLDER_COUNT = 6;
 
 (function () {
+  // Pages in subfolders (like /ht/) set data-root="../" so asset paths still resolve.
+  const ROOT = document.body.dataset.root || "";
+  const KR = document.documentElement.lang === "ht";
+  const T = KR
+    ? { open: "Louvri meni an", close: "Fèmen meni an", of: "sou", enlarge: "Wè an gran", result: "Rezilta", goTo: "Ale nan rezilta" }
+    : { open: "Open menu", close: "Close menu", of: "of", enlarge: "Enlarge", result: "Student result", goTo: "Go to result" };
   // Footer year
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
@@ -59,7 +65,7 @@ const PLACEHOLDER_COUNT = 6;
     toggle.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      toggle.setAttribute("aria-label", open ? T.close : T.open);
     });
     nav.querySelectorAll("a").forEach((a) =>
       a.addEventListener("click", () => {
@@ -76,21 +82,21 @@ const PLACEHOLDER_COUNT = 6;
 
   const items = TESTIMONIALS.length
     ? TESTIMONIALS
-    : Array.from({ length: PLACEHOLDER_COUNT }, (_, i) => ({ placeholder: `Student result ${i + 1}` }));
+    : Array.from({ length: PLACEHOLDER_COUNT }, (_, i) => ({ placeholder: `${T.result} ${i + 1}` }));
 
   items.forEach((item, i) => {
     const slide = document.createElement("div");
     slide.className = "slide";
     slide.setAttribute("role", "group");
     slide.setAttribute("aria-roledescription", "slide");
-    slide.setAttribute("aria-label", `${i + 1} of ${items.length}`);
+    slide.setAttribute("aria-label", `${i + 1} ${T.of} ${items.length}`);
     if (item.src) {
       const btn = document.createElement("button");
       btn.className = "slide-open";
-      btn.setAttribute("aria-label", `Enlarge: ${item.alt || `result ${i + 1}`}`);
+      btn.setAttribute("aria-label", `${T.enlarge}: ${item.alt || `${T.result} ${i + 1}`}`);
       const img = document.createElement("img");
-      img.src = item.src;
-      img.alt = item.alt || `Student result ${i + 1}`;
+      img.src = ROOT + item.src;
+      img.alt = item.alt || `${T.result} ${i + 1}`;
       img.loading = "lazy";
       btn.appendChild(img);
       btn.addEventListener("click", () => openLightbox(i));
@@ -125,7 +131,7 @@ const PLACEHOLDER_COUNT = 6;
     }
     for (let i = 0; i < pages(); i++) {
       const b = document.createElement("button");
-      b.setAttribute("aria-label", `Go to result ${i + 1}`);
+      b.setAttribute("aria-label", `${T.goTo} ${i + 1}`);
       b.addEventListener("click", () => goTo(i));
       dotsBox.appendChild(b);
     }
@@ -148,12 +154,12 @@ const PLACEHOLDER_COUNT = 6;
   let boxIndex = 0;
   function showInBox(i) {
     boxIndex = (i + items.length) % items.length;
-    boxImg.src = items[boxIndex].src;
+    boxImg.src = ROOT + items[boxIndex].src;
     boxImg.alt = items[boxIndex].alt || "";
     boxCount.textContent = `${boxIndex + 1} / ${items.length}`;
   }
   function openLightbox(i) {
-    if (!box || typeof box.showModal !== "function") { window.open(items[i].src, "_blank"); return; }
+    if (!box || typeof box.showModal !== "function") { window.open(ROOT + items[i].src, "_blank"); return; }
     stop();
     showInBox(i);
     box.showModal();
