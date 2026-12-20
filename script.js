@@ -6,10 +6,30 @@ const TESTIMONIALS = [
   { src: "assets/testimonials/result-02.jpg", alt: "Member's Shiba Inu position worth $1 million, up 103.56%" },
   { src: "assets/testimonials/result-03.jpg", alt: "Message from a member saying they crossed the millionaire milestone" },
   { src: "assets/testimonials/result-04.jpg", alt: "Member's portfolio worth $1,038,513 after starting October under $100,000" },
-  { src: "assets/testimonials/result-05.jpg", alt: "Member says $190 grew to a $257,278 portfolio" },
-  { src: "assets/testimonials/result-06.jpg", alt: "Two members' Shiba Inu wallets worth about $147,000 and $27,000" },
-  { src: "assets/testimonials/result-07.jpg", alt: "Member's Shiba Inu balance worth $510,426, thanking the community" },
-  { src: "assets/testimonials/result-08.jpg", alt: "Bitcoin perpetual futures long showing $830 profit" },
+  { src: "assets/testimonials/result-05.jpg", alt: "Member credits the Boulpik family for a Shiba Inu position worth $2.99 million" },
+  { src: "assets/testimonials/result-06.jpg", alt: "Member shares a balance of $1,023,742" },
+  { src: "assets/testimonials/result-07.jpg", alt: "Single mom of two thanks the community, with a balance of $388,888" },
+  { src: "assets/testimonials/result-08.jpg", alt: "Member says $190 grew to a $257,278 portfolio" },
+  { src: "assets/testimonials/result-09.jpg", alt: "Member grew $258 to $2,751 in about two weeks after following the daily watchlist" },
+  { src: "assets/testimonials/result-10.jpg", alt: "Two members' Shiba Inu wallets worth about $147,000 and $27,000" },
+  { src: "assets/testimonials/result-11.jpg", alt: "One-day profit and loss of $15,541.83" },
+  { src: "assets/testimonials/result-12.jpg", alt: "INJ/USDT long up 2,272.38%" },
+  { src: "assets/testimonials/result-13.jpg", alt: "BTW/USDT long up 233.50%" },
+  { src: "assets/testimonials/result-14.jpg", alt: "BTW/USDT long up 163.51%" },
+  { src: "assets/testimonials/result-15.jpg", alt: "GMT perpetual long up 201.75%" },
+  { src: "assets/testimonials/result-16.jpg", alt: "KNC/USDT short up 310.48%" },
+  { src: "assets/testimonials/result-17.jpg", alt: "Member's Shiba Inu balance worth $510,426, thanking the community" },
+  { src: "assets/testimonials/result-18.jpg", alt: "Members share options gains and $27,530 profit on AMC" },
+  { src: "assets/testimonials/result-19.jpg", alt: "Members share options gains on AAL and TSLA" },
+  { src: "assets/testimonials/result-20.jpg", alt: "Members share gains on NOK options and EXPR shares" },
+  { src: "assets/testimonials/result-21.jpg", alt: "Member shares NOK options gains" },
+  { src: "assets/testimonials/result-22.jpg", alt: "Member's first options gain, about $1,000 on a ROKU call" },
+  { src: "assets/testimonials/result-23.jpg", alt: "Member's NVDA call gain of $2,350" },
+  { src: "assets/testimonials/result-24.jpg", alt: "New member's first investment and thanks to the group" },
+  { src: "assets/testimonials/result-25.jpg", alt: "Options gains on ABNB, CRWD, GS, SNOW and ZM" },
+  { src: "assets/testimonials/result-26.jpg", alt: "Options gains on DKNG, GS, OKTA and RBLX" },
+  { src: "assets/testimonials/result-27.jpg", alt: "Member's Nami Inu wallet worth $29,128" },
+  { src: "assets/testimonials/result-28.jpg", alt: "Bitcoin perpetual futures long showing $830 profit" },
 ];
 
 // Placeholder slides shown until real screenshots are added above.
@@ -53,11 +73,16 @@ const PLACEHOLDER_COUNT = 6;
     slide.setAttribute("aria-roledescription", "slide");
     slide.setAttribute("aria-label", `${i + 1} of ${items.length}`);
     if (item.src) {
+      const btn = document.createElement("button");
+      btn.className = "slide-open";
+      btn.setAttribute("aria-label", `Enlarge: ${item.alt || `result ${i + 1}`}`);
       const img = document.createElement("img");
       img.src = item.src;
       img.alt = item.alt || `Student result ${i + 1}`;
       img.loading = "lazy";
-      slide.appendChild(img);
+      btn.appendChild(img);
+      btn.addEventListener("click", () => openLightbox(i));
+      slide.appendChild(btn);
     } else {
       slide.textContent = item.placeholder;
     }
@@ -75,8 +100,17 @@ const PLACEHOLDER_COUNT = 6;
     track.scrollTo({ left: target * step() });
   };
 
+  const MAX_DOTS = 12;
   function renderDots() {
     dotsBox.innerHTML = "";
+    if (pages() > MAX_DOTS) {
+      const counter = document.createElement("p");
+      counter.className = "car-counter";
+      counter.setAttribute("aria-live", "polite");
+      dotsBox.appendChild(counter);
+      updateDots();
+      return;
+    }
     for (let i = 0; i < pages(); i++) {
       const b = document.createElement("button");
       b.setAttribute("aria-label", `Go to result ${i + 1}`);
@@ -87,7 +121,41 @@ const PLACEHOLDER_COUNT = 6;
   }
   function updateDots() {
     const c = current();
+    const counter = dotsBox.querySelector(".car-counter");
+    if (counter) {
+      counter.textContent = `${Math.min(c + 1, slides.length)} / ${slides.length}`;
+      return;
+    }
     Array.from(dotsBox.children).forEach((d, i) => d.setAttribute("aria-current", String(i === c)));
+  }
+
+  // Lightbox: tap a screenshot to see it full size
+  const box = document.getElementById("lightbox");
+  const boxImg = document.getElementById("lightboxImg");
+  const boxCount = document.getElementById("lightboxCount");
+  let boxIndex = 0;
+  function showInBox(i) {
+    boxIndex = (i + items.length) % items.length;
+    boxImg.src = items[boxIndex].src;
+    boxImg.alt = items[boxIndex].alt || "";
+    boxCount.textContent = `${boxIndex + 1} / ${items.length}`;
+  }
+  function openLightbox(i) {
+    if (!box || typeof box.showModal !== "function") { window.open(items[i].src, "_blank"); return; }
+    stop();
+    showInBox(i);
+    box.showModal();
+  }
+  if (box) {
+    box.querySelector(".lb-close").addEventListener("click", () => box.close());
+    box.querySelector(".lb-prev").addEventListener("click", () => showInBox(boxIndex - 1));
+    box.querySelector(".lb-next").addEventListener("click", () => showInBox(boxIndex + 1));
+    box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") showInBox(boxIndex + 1);
+      if (e.key === "ArrowLeft") showInBox(boxIndex - 1);
+    });
+    box.addEventListener("close", () => { goTo(boxIndex); start(); });
   }
 
   document.querySelector(".car-btn.prev").addEventListener("click", () => goTo(current() - 1));
