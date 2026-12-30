@@ -8,6 +8,7 @@ One-page site for boulpiktrading.com. Plain HTML, CSS and JavaScript, no build s
 - `styles.css` – styles (brand colors at the top: blue `#216EB5`, orange `#E98907`)
 - `script.js` – mobile menu and the Results carousel
 - Icons in the course and TradeIQ Pro lists are inline SVGs from [Lucide](https://lucide.dev) (ISC license)
+- `assets/scenes/` – one background scene per section (original 3D renders), plus `-sm` versions for phones
 - `assets/` – logo, favicon, and `testimonials/` for result screenshots
 
 ## Adding testimonial screenshots

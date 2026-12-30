@@ -205,6 +205,66 @@ a { color: var(--blue); }
 .social a { color: var(--sky); }
 .legal { color: #93A8C4; font-size: 13px; }
 
+/* Scene backgrounds: one illustrated scene per section (assets/scenes/) */
+.hero, .stats, .cta, #courses, #tradeiq, #results, #about { position: relative; isolation: isolate; overflow: hidden; }
+.hero::before, .stats::before, .cta::before, #courses::before, #tradeiq::before, #results::before, #about::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image: var(--shade), var(--scene); background-size: cover; background-position: center;
+}
+.hero, .cta { background: var(--navy); }
+.hero { padding: 128px 0 150px; }
+.hero::before { --scene: url("assets/scenes/trading-room.webp"); --shade: radial-gradient(ellipse 62% 70% at 50% 48%, rgba(9,30,58,.76), rgba(11,42,80,.20)); background-position: center, center 60%; }
+.stats { padding: 88px 0 72px; }
+.stats::before { --scene: url("assets/scenes/wall-street.webp"); --shade: linear-gradient(rgba(11,35,64,.45), rgba(11,35,64,.62)); background-position: center, center 70%; }
+.stat { background: rgba(16,48,87,.90); }
+.stats-note { color: #D6E6F7; }
+#tradeiq::before { --scene: url("assets/scenes/trader.webp"); --shade: linear-gradient(90deg, rgba(11,35,64,.95) 25%, rgba(11,35,64,.78) 58%, rgba(11,35,64,.25)); }
+#tradeiq .wl-note, #tradeiq .fine { color: #B8CBE2; }
+.cta { padding: 130px 0; }
+.cta::before { --scene: url("assets/scenes/night-desk.webp"); --shade: radial-gradient(ellipse 50% 75% at 50% 50%, rgba(9,30,58,.92), rgba(11,42,80,.30)); background-position: center, center 65%; }
+
+/* Light sections: the scene sits at the top and fades into the page */
+#courses, #results, #about { --fade: 255,255,255; }
+#results { --fade: 243,247,252; }
+#courses::before, #results::before, #about::before { bottom: auto; height: 640px; }
+#courses { padding-top: 290px; }
+#results { padding-top: 210px; }
+#courses::before {
+  --scene: url("assets/scenes/classroom.webp");
+  --shade: linear-gradient(rgba(var(--fade),0) 45%, rgb(var(--fade)) 98%), linear-gradient(90deg, rgba(var(--fade),.94) 24%, rgba(var(--fade),.80) 34%, rgba(var(--fade),0) 46%);
+  background-size: cover, cover, 115% auto; background-position: center, center, 0 74%;
+}
+#results::before {
+  --scene: url("assets/scenes/trading-desk.webp");
+  --shade: linear-gradient(rgba(var(--fade),0) 45%, rgb(var(--fade)) 98%), linear-gradient(90deg, rgba(var(--fade),.96) 22%, rgba(var(--fade),.5) 50%, rgba(var(--fade),0) 72%);
+}
+#courses .sub, #results .sub { color: #3B4658; }
+#courses .card:not(.card-accent) { background: #fff; }
+#about { padding: 150px 0; }
+#about::before {
+  height: 100%; --scene: url("assets/scenes/community.webp");
+  --shade: linear-gradient(90deg, rgba(var(--fade),.97) 38%, rgba(var(--fade),.82) 50%, rgba(var(--fade),0) 74%); background-position: center, center 80%;
+}
+.about { max-width: 1120px; }
+.about > * { max-width: 600px; }
+#about .about p:not(.eyebrow) { color: #3B4658; }
+
+@media (max-width: 860px) {
+  .hero { padding: 84px 0 104px; }
+  .hero::before { --scene: url("assets/scenes/trading-room-sm.webp"); --shade: linear-gradient(rgba(9,30,58,.66), rgba(9,30,58,.74)); }
+  .stats::before { --scene: url("assets/scenes/wall-street-sm.webp"); background-size: auto, auto 900px; background-position: center, 30% bottom; }
+  #tradeiq { padding-top: 250px; }
+  #tradeiq::before { bottom: auto; height: 400px; --scene: url("assets/scenes/trader-sm.webp"); --shade: linear-gradient(rgba(11,35,64,.15) 30%, var(--navy) 92%); background-position: center, 80% center; }
+  .cta { padding: 96px 0; }
+  .cta::before { --scene: url("assets/scenes/night-desk-sm.webp"); --shade: linear-gradient(rgba(9,30,58,.70), rgba(9,30,58,.70)); background-position: center, 12% center; }
+  #courses, #results, #about { padding-top: 250px; }
+  #about { padding-bottom: 72px; }
+  #courses::before, #results::before, #about::before { height: 300px; --shade: linear-gradient(rgba(var(--fade),0) 40%, rgb(var(--fade)) 90%); background-position: center, center; }
+  #courses::before { --scene: url("assets/scenes/classroom-sm.webp"); background-size: cover; background-position: center, 45% center; }
+  #results::before { --scene: url("assets/scenes/trading-desk-sm.webp"); background-position: center, 60% center; }
+  #about::before { --scene: url("assets/scenes/community-sm.webp"); background-position: center, 85% center; }
+}
+
 /* Mobile */
 @media (max-width: 860px) {
   .menu-toggle { display: block; }
